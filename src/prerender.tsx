@@ -12,7 +12,7 @@ export async function renderPage(pathname: string) {
   const router = getRouter(createMemoryHistory({ initialEntries: [pathname] }));
   await router.load();
   const metadata = getPageMetadata(router.state.matches);
-  if (router.state.statusCode !== 200 || !metadata) {
+  if (!metadata || router.state.matches.some(match => match.status !== "success" || match.globalNotFound)) {
     throw new Error(`Cannot render ${pathname}: expected a successful route with a title, description, and canonical URL.`);
   }
   return { body: renderToString(<SiteApp router={router} />), metadata };
