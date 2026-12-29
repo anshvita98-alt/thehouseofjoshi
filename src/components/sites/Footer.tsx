@@ -1,3 +1,4 @@
+import { OFFICIAL_SOCIALS } from "@/lib/official-links";
 import { Link } from "@tanstack/react-router";
 import logo from "@/assets/joshi-logo.png";
 
@@ -27,20 +28,17 @@ export function Footer() {
           ["Ecosystem","/ecosystem"], ["Swap","/swap"], ["NFT Launchpad","/nft-launchpad"],
           ["Legacy Vault","/legacy-vault"], ["Dreamweaver","/dreamweaver"], ["Staking","/staking"], ["Treasury / DAO","/treasury"],
         ]} external={[
-          ["NFT Marketplace","https://nftmarketplace.thehouseofjoshi.com/"],
+          ["Aura","https://aura.thehouseofjoshi.com/"],
           ["Kingdom Within","https://kingdomwithin.thehouseofjoshi.com/"],
           ["Kaboom","https://kaboom.thehouseofjoshi.com/"],
           ["Joshi Astrals","https://joshiastrals.thehouseofjoshi.com/"],
+          ["Crucible — The Idea Incubator","https://crucible.thehouseofjoshi.com/"],
+          ["Arcade","https://arcade.thehouseofjoshi.com/"],
         ]} />
         <FooterCol title="Discover" links={[
-          ["About","/about"], ["Whitepaper","/whitepaper"], ["Kids","/kids"], ["Merch Store","/merch"], ["FAQ","/faq"], ["Security","/security"], ["Contact","/contact"],
+          ["Official Links","/official-links"], ["About","/about"], ["Whitepaper","/whitepaper"], ["Kids","/kids"], ["Merch Store","/merch"], ["FAQ","/faq"], ["Security","/security"], ["Contact","/contact"],
         ]} />
-        <FooterCol title="Community" links={[]} external={[
-          ["X (Twitter)","https://x.com/thehouseofjoshi"],
-          ["Discord","https://discord.com/invite/uH9zVeAwDu"],
-          ["Instagram","https://www.instagram.com/thehouseofjoshi"],
-          ["Email","mailto:support@thehouseofjoshi.com"],
-        ]} />
+        <FooterCol title="Community" links={[]} external={OFFICIAL_SOCIALS} />
       </div>
 
       <div className="mx-auto max-w-7xl px-6 mt-14">

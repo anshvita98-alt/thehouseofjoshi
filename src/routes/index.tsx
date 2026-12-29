@@ -1,15 +1,16 @@
+import { TOKENS } from "@/lib/official-links";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import castle from "@/assets/castle-hero.jpg";
 import { Section, GoldButton } from "@/components/sites/Section";
 
-import { ArrowRight, ShieldCheck, Layers, Sparkles, Crown, Vault, Palette, Store, Baby, Coins, Orbit, ShoppingBag, Shirt } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, ShieldCheck, Layers, Sparkles, Vault, Palette, Coins, Gem, LockKeyhole, Network } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://thehouseofjoshi.com/" }],
     meta: [
       { title: "House of Joshi — The Sovereign Web3 Ecosystem" },
-      { name: "description", content: "A kingdom built on blockchain innovation. Launch, trade, create and own across chains." },
+      { name: "description", content: "Trade tokens, collect NFTs, and create with the House of Joshi." },
     ],
   }),
   component: Home,
@@ -29,69 +30,140 @@ const CHAINS = [
   { name: "XRP", color: "#23292F", logo: "/networks/xrp.svg" },
 ];
 
-const ECOSYSTEM = [
-  { icon: Sparkles, name: "NFT Launchpad", to: "/nft-launchpad", desc: "Launch and mint sovereign collections through the official portal." },
-  { icon: Layers, name: "Swap", to: "/swap", desc: "Multichain token swapping powered by the Joshi ecosystem." },
-  { icon: ShoppingBag, name: "NFT Marketplace", to: "https://nftmarketplace.thehouseofjoshi.com/", external: true, desc: "Trade and discover exclusive NFT collections across the Joshi ecosystem." },
-  { icon: Orbit, name: "Kingdom Within", to: "https://kingdomwithin.thehouseofjoshi.com/", external: true, desc: "Transform sacred text into verifiable frequency, color, and deterministic geometric form." },
-  { icon: Vault, name: "Legacy Vault", to: "https://www.legacyvault.thehouseofjoshi.com/", external: true, desc: "Preserve heritage NFTs in a vault built for permanence." },
-  { icon: Palette, name: "Dreamweaver", to: "/dreamweaver", desc: "Mint dreams as NFTs in a cinematic creative atmosphere." },
-  { icon: Crown, name: "Treasury", to: "/treasury", desc: "Sovereign governance and on-chain treasury operations." },
-  { icon: Baby, name: "Kids", to: "/kids", desc: "A safe educational realm to learn Web3 from the ground up." },
-  { icon: Shirt, name: "Merch Store", to: "/merch", desc: "Cinematic luxury fashion designed for the sovereign kingdom." },
+const BEGINNER_GUIDE = "https://aura.thehouseofjoshi.com/learn";
+
+const HERO_DOORS = [
+  { name: "Trade", detail: "HOJ Swap & Bridge", href: "https://swap.thehouseofjoshi.com/", icon: ArrowLeftRight },
+  { name: "Collect", detail: "Mergirlz Vol. 2 & Joshi Astrals", href: "#collections", icon: Gem },
+  { name: "Create", detail: "NFT Launchpad", href: "/nft-launchpad", icon: Palette },
 ];
 
-const TOKENS = [
-  { name: "Queen Joshi", symbol: "$QUEENJOSHI", chain: "Base", url: "https://basescan.org/token/0x1f2f727f043e5f92371f853084242a3584c70aa5" },
-  { name: "King Joshi", symbol: "$KINGJOSHI", chain: "Base", url: "https://basescan.org/token/0x8a668278adb0638df48411dc9971e1ad29516483" },
-  { name: "KIND", symbol: "$KIND", chain: "Cronos", url: "https://explorer.cronos.org/address/0xb65e00ea8a113a819628a240d4c1702db5cc7aae" },
-  { name: "NBAA", symbol: "$NBAA", chain: "Cronos", url: "https://explorer.cronos.org/address/0x190fd3e5172a41f8048d3f9d82e2ee2b2f8a29dd" },
+const INTENT_PATHS = [
+  { icon: Layers, title: "Trade & Collect", description: "Swap across networks, discover collections, and find your next favorite.", apps: [{ name: "HOJ Swap", href: "https://swap.thehouseofjoshi.com/", external: true }, { name: "Aura", href: "https://aura.thehouseofjoshi.com/", external: true }, { name: "NFT Launchpad", href: "/nft-launchpad" }] },
+  { icon: Palette, title: "Create & Mint", description: "Shape an idea, make it yours, and bring it into the world.", apps: [{ name: "Dreamweaver", href: "/dreamweaver" }, { name: "Kingdom Within", href: "https://kingdomwithin.thehouseofjoshi.com/", external: true }, { name: "Crucible", href: "https://crucible.thehouseofjoshi.com/", external: true }] },
+  { icon: Vault, title: "Preserve & Govern", description: "Protect digital heritage, learn, and take part in the House.", apps: [{ name: "Legacy Vault", href: "https://www.legacyvault.thehouseofjoshi.com/", external: true }, { name: "Treasury", href: "/treasury" }, { name: "Kids Portal", href: "/kids" }, { name: "Merch Store", href: "/merch" }] },
+];
+
+const COLLECTIONS = [
+  { name: "Mergirlz Vol. 2", chain: "Polygon", image: "/collections/mergirlz-vol-2.webp", alt: "MG #77 from Mergirlz Vol. 2", href: "https://opensea.io/collection/mergirlz-vol-2" },
+  { name: "Joshi Astrals", chain: "Arc", image: "/collections/joshi-astrals.webp", alt: "Artwork from the Joshi Astrals collection", href: "https://joshiastrals.thehouseofjoshi.com/" },
 ];
 
 function Home() {
   return (
     <>
-      {/* HERO — castle blends seamlessly, no card/frame */}
-      <section className="relative min-h-screen overflow-hidden">
-        {/* Castle backdrop — not in a frame */}
+      {/* INTENT-LED HERO */}
+      <section className="relative overflow-hidden pb-16 pt-32 sm:pt-36">
         <div aria-hidden className="absolute inset-0">
           <img src={castle} alt="" width={1920} height={1280}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[42%] w-[140%] max-w-none opacity-90 select-none pointer-events-none animate-float"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[42%] w-[140%] max-w-none opacity-40 select-none pointer-events-none animate-float"
             style={{
               maskImage: "radial-gradient(ellipse 70% 60% at 50% 55%, black 30%, transparent 80%)",
               WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 55%, black 30%, transparent 80%)",
             }} />
           {/* Gold aura */}
           <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(255,215,106,0.25), rgba(212,175,55,0.08) 40%, transparent 70%)", filter: "blur(20px)" }} />
-          {/* Fog gradients */}
-          <div className="absolute inset-x-0 bottom-0 h-[40vh]" style={{ background: "linear-gradient(180deg, transparent, #050505 80%)" }} />
-          <div className="absolute inset-x-0 top-0 h-[30vh]" style={{ background: "linear-gradient(180deg, #050505, transparent)" }} />
+            style={{ background: "radial-gradient(circle, rgba(255,215,106,0.16), rgba(212,175,55,0.05) 40%, transparent 70%)", filter: "blur(20px)" }} />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#050505]/25 via-transparent to-[#050505]" />
         </div>
-
-        <div className="relative z-10 mx-auto max-w-6xl px-6 pt-44 sm:pt-56 pb-32 text-center">
-          <div className="text-[11px] tracking-[0.5em] text-primary mb-6 animate-fade-up">WELCOME TO</div>
-          <h1 className="font-display text-5xl sm:text-7xl lg:text-[88px] leading-[1.02] animate-fade-up" style={{ animationDelay: "0.1s" }}>
-            THE SOVEREIGN<br />
-            <span className="gold-text">WEB3 ECOSYSTEM</span>
-          </h1>
-          <p className="mt-8 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-fade-up" style={{ animationDelay: "0.2s" }}>
-            A kingdom built on blockchain innovation.<br />
-            Launch, trade, create and own across chains.<br />
-            Powering the next generation of digital ownership.
-          </p>
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-4 animate-fade-up" style={{ animationDelay: "0.3s" }}>
-            <GoldButton to="/ecosystem">Explore Ecosystem <ArrowRight size={16} className="ml-2" /></GoldButton>
-          </div>
+        <div className="relative z-10 mx-auto max-w-6xl px-6 text-center">
+          <h1 className="font-display text-4xl leading-tight sm:text-6xl lg:text-7xl">House of Joshi</h1>
+          <nav aria-label="Choose your path" className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-3 sm:gap-5">
+            {HERO_DOORS.map(door => (
+              <a key={door.name} href={door.href}
+                className="group flex min-h-28 items-center gap-4 rounded-t-[2rem] rounded-b-xl border border-primary/40 bg-black/70 px-5 py-5 text-left transition hover:border-primary hover:bg-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:min-h-56 sm:flex-col sm:justify-center sm:gap-3 sm:rounded-t-[4rem] sm:px-4 sm:text-center">
+                <door.icon size={28} className="shrink-0 text-primary" aria-hidden="true" />
+                <span className="flex-1 sm:flex-none">
+                  <span className="block font-display text-3xl lg:text-4xl">{door.name}</span>
+                  <span className="mt-1 block text-sm text-muted-foreground">{door.detail}</span>
+                </span>
+                <ArrowRight size={18} className="shrink-0 text-primary transition group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+          <a href={BEGINNER_GUIDE}
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-primary/40 bg-black/70 px-5 py-2.5 text-sm text-primary hover:border-primary hover:bg-primary/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+            New to Web3? Read Aura’s beginner guides <ArrowRight size={15} aria-hidden="true" />
+          </a>
         </div>
-
-        {/* Scroll cue */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.4em] text-muted-foreground animate-pulse">SCROLL TO ENTER</div>
       </section>
 
+      <Section id="collections" title="Collections" className="scroll-mt-24">
+        <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
+          {COLLECTIONS.map(collection => (
+            <a key={collection.name} href={collection.href} target="_blank" rel="noopener noreferrer"
+              className="group glass overflow-hidden rounded-2xl transition hover:border-primary/50 focus-visible:outline-primary">
+              <img src={collection.image} alt={collection.alt} loading="lazy"
+                className="aspect-square w-full object-cover" />
+              <div className="flex items-center justify-between gap-4 p-5">
+                <div>
+                  <h3 className="font-display text-xl">{collection.name}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{collection.chain}</p>
+                </div>
+                <ArrowRight size={20} className="shrink-0 text-primary" aria-hidden="true" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </Section>
+
+      <section aria-label="Swap widget" className="relative z-10 mb-8 px-6">
+        <div className="mx-auto flex w-full min-w-0 max-w-[480px] flex-col items-center gap-4 rounded-2xl border border-primary/25 text-center bg-[#090909]/70 p-5 shadow-[0_0_32px_rgba(212,175,55,0.10)] backdrop-blur-md">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+            <ArrowLeftRight size={20} aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <h2 className="font-display text-xl text-primary">HOJ Swap &amp; Bridge</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Swap tokens and bridge across networks.</p>
+          </div>
+          <div className="swap-wrapper relative z-[1] mx-auto box-border w-full min-w-0 max-w-[480px] overflow-hidden rounded-xl">
+            <iframe
+              title="House of Joshi Swap & Bridge"
+              src="https://swap.thehouseofjoshi.com/"
+              loading="lazy"
+              className="block h-[540px] w-full min-w-0 max-w-full border-0"
+            />
+          </div>
+          <div className="mt-1">
+            <GoldButton href="https://swap.thehouseofjoshi.com/" external>
+              Launch Swap <ArrowRight size={16} className="ml-2" aria-hidden="true" />
+            </GoldButton>
+          </div>
+        </div>
+      </section>
+
+      {/* TRUST STRIP */}
+      <section aria-label="Swap features" className="relative z-10 mx-auto max-w-7xl px-6">
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-primary/20 bg-primary/15 sm:grid-cols-3">
+          {[
+            { icon: LockKeyhole, title: "Non-custodial", detail: "API-routed. No pools." },
+            { icon: ShieldCheck, title: "On-chain transparency", detail: "Transactions are verifiable on-chain." },
+            { icon: Network, title: "Multi-chain support", detail: "Explore 23 mainnets and 716 tokens." },
+          ].map(item => <div key={item.title} className="flex items-center gap-4 bg-[#090909]/95 px-5 py-5 sm:justify-center">
+            <item.icon size={19} className="shrink-0 text-primary" /><div><div className="text-sm font-medium">{item.title}</div><div className="mt-1 text-xs text-muted-foreground">{item.detail}</div></div>
+          </div>)}
+        </div>
+      </section>
+
+      {/* ROLE-BASED QUICK START */}
+      <Section eyebrow="START WHERE YOU ARE" title={<>Your next move, <span className="gold-text">made clear</span></>} subtitle="Choose a path. You can explore the rest of the House whenever you’re ready.">
+        <div className="grid gap-5 lg:grid-cols-3">
+          {[
+            { icon: Coins, title: "Traders & Holders", steps: ["Connect your wallet in HOJ Swap", "Swap across supported networks", "Track community burns on-chain"], href: "https://swap.thehouseofjoshi.com/", label: "Launch Swap", external: true },
+            { icon: Palette, title: "Creators & Collectors", steps: ["Discover collections in Aura", "Create in Dreamweaver or Kingdom Within", "Launch a collection when you’re ready"], href: "https://aura.thehouseofjoshi.com/", label: "Explore Aura", external: true },
+            { icon: Gem, title: "New to Web3", steps: ["Start with plain-English guides", "Learn at your own pace", "Explore without connecting a wallet"], href: BEGINNER_GUIDE, label: "Visit the beginner guides", external: true },
+          ].map(card => <article key={card.title} className="glass rounded-2xl border border-white/10 p-7 sm:p-8">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-primary/30 bg-primary/10"><card.icon size={20} className="text-primary" /></div>
+            <h3 className="font-display text-2xl">{card.title}</h3>
+            <ol className="mt-5 space-y-3 text-sm text-muted-foreground">{card.steps.map((step, i) => <li key={step} className="flex gap-3"><span className="text-xs text-primary">0{i + 1}</span><span>{step}</span></li>)}</ol>
+            {card.external ? <a href={card.href} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm text-primary hover:text-white">{card.label}<ArrowRight size={15} /></a> : <a href={card.href} className="mt-7 inline-flex items-center gap-2 text-sm text-primary hover:text-white">{card.label}<ArrowRight size={15} /></a>}
+          </article>)}
+        </div>
+      </Section>
+
       {/* CHAINS */}
-      <Section eyebrow="MULTICHAIN INFRASTRUCTURE" title={<>Built across <span className="gold-text">sovereign networks</span></>}
-        subtitle="The Joshi ecosystem spans the most established and emerging chains in the decentralized economy.">
+      <Section eyebrow="FEATURED NETWORKS" title={<>Built across <span className="gold-text">sovereign networks</span></>}
+        subtitle="A selection of networks available across House of Joshi products.">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
           {CHAINS.map(c => (
             <div key={c.name} className="group relative glass rounded-2xl p-6 flex flex-col items-center text-center transition-all duration-500 hover:-translate-y-1 hover:gold-glow">
@@ -125,44 +197,18 @@ function Home() {
 
       </Section>
 
-      {/* ECOSYSTEM */}
-      <Section eyebrow="THE ECOSYSTEM" title={<>A complete <span className="gold-text">decentralized kingdom</span></>}
-        subtitle="Every pillar of the Joshi protocol — designed with luxury, built for permanence.">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ECOSYSTEM.map((e, i) => (
-            e.external ? (
-              <a key={e.name} href={e.to} target="_blank" rel="noopener noreferrer" className="group relative glass rounded-2xl p-7 transition-all duration-500 hover:-translate-y-1.5 hover:gold-glow-strong"
-                style={{ animationDelay: `${i * 60}ms` }}>
-                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition" style={{
-                  background: "radial-gradient(400px 200px at 50% 0%, rgba(212,175,55,0.12), transparent)"
-                }} />
-                <div className="relative">
-                  <div className="h-12 w-12 rounded-xl flex items-center justify-center bg-primary/10 border border-primary/30 mb-5">
-                    <e.icon size={20} className="text-primary" />
-                  </div>
-                  <h3 className="font-display text-2xl mb-2">{e.name}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{e.desc}</p>
-                  <div className="mt-5 text-xs tracking-widest text-primary flex items-center gap-2 opacity-70 group-hover:opacity-100 transition">ENTER <ArrowRight size={12} /></div>
-                </div>
-              </a>
-            ) : (
-              <Link key={e.name} to={e.to} className="group relative glass rounded-2xl p-7 transition-all duration-500 hover:-translate-y-1.5 hover:gold-glow-strong"
-                style={{ animationDelay: `${i * 60}ms` }}>
-                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition" style={{
-                  background: "radial-gradient(400px 200px at 50% 0%, rgba(212,175,55,0.12), transparent)"
-                }} />
-                <div className="relative">
-                  <div className="h-12 w-12 rounded-xl flex items-center justify-center bg-primary/10 border border-primary/30 mb-5">
-                    <e.icon size={20} className="text-primary" />
-                  </div>
-                  <h3 className="font-display text-2xl mb-2">{e.name}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{e.desc}</p>
-                  <div className="mt-5 text-xs tracking-widest text-primary flex items-center gap-2 opacity-70 group-hover:opacity-100 transition">ENTER <ArrowRight size={12} /></div>
-                </div>
-              </Link>
-            )
-          ))}
+      {/* INTENT PATHWAYS */}
+      <Section eyebrow="EXPLORE BY INTENT" title={<>Find your way <span className="gold-text">into the House</span></>}
+        subtitle="Three clear paths open onto a connected ecosystem. Choose one to begin; every other realm stays easy to find in the app drawer.">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {INTENT_PATHS.map(group => <article key={group.title} className="glass rounded-2xl border border-white/10 p-7 transition hover:border-primary/30 sm:p-8">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-primary/30 bg-primary/10"><group.icon size={20} className="text-primary" /></div>
+            <h3 className="font-display text-2xl">{group.title}</h3>
+            <p className="mt-3 min-h-12 text-sm leading-relaxed text-muted-foreground">{group.description}</p>
+            <div className="mt-6 flex flex-wrap gap-2">{group.apps.map(app => <a key={app.name} href={app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noopener noreferrer" : undefined} className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 px-3 py-2 text-xs text-white/80 transition hover:border-primary/60 hover:text-primary">{app.name}{app.external && <ArrowRight size={11} />}</a>)}</div>
+          </article>)}
         </div>
+        <div className="mt-8 text-center"><Link to="/ecosystem" className="inline-flex items-center gap-2 text-sm text-primary hover:text-white">View every ecosystem product <ArrowRight size={15} /></Link></div>
       </Section>
 
       {/* TOKEN SHOWCASE */}
