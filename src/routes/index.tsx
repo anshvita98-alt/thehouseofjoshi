@@ -45,8 +45,8 @@ const INTENT_PATHS = [
 ];
 
 const COLLECTIONS = [
-  { name: "Mergirlz Vol. 2", chain: "Polygon", image: "/collections/mergirlz-vol-2.webp", alt: "MG #77 from Mergirlz Vol. 2", href: "https://opensea.io/collection/mergirlz-vol-2" },
-  { name: "Joshi Astrals", chain: "Arc", image: "/collections/joshi-astrals.webp", alt: "Artwork from the Joshi Astrals collection", href: "https://joshiastrals.thehouseofjoshi.com/" },
+  { name: "Mergirlz Vol. 2", chain: "Polygon", image: "/collections/mergirlz-vol-2.webp", alt: "MG #77 from Mergirlz Vol. 2", href: "https://aura.thehouseofjoshi.com/collection/137/0xae3520842d5a25E6E68E07906d37A3E6c0807C51" },
+  { name: "Joshi Astrals", chain: "Arc", image: "/collections/joshi-astral-44.webp", alt: "Joshi Astral #44, a lavender companion with a floral crown", href: "https://joshiastrals.thehouseofjoshi.com/" },
 ];
 
 function Home() {
