@@ -19,6 +19,6 @@ export function getPageMetadata(matches: readonly RouteHead[]) {
     canonical,
     socialTitle,
     socialDescription,
-    image: new URL("/banners/house-of-joshi-phone-laptop.png", canonical).href,
+    image: new URL("/banners/house-of-joshi-link-cover-v2.jpg", canonical).href,
   };
 }
